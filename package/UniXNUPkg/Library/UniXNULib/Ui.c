@@ -699,7 +699,7 @@ UniXNUUiInit (
       Ui->Height,
       (UINT32)Ui->Scale,
       Ui->Portrait ? "portrait" : "landscape",
-      (Ui->Theme == UniXNUThemeOcLike) ? "oc-like" : "default"
+      (Ui->Theme == UniXNUThemeOcLike) ? "oc-like" : ((Ui->Theme == UniXNUThemeSheng) ? "sheng" : "default")
       );
   } else if (Ui->Mode == UniXNUUiText) {
     UniXNULog ("ui: text console %ux%u", (UINT32)Ui->TextColumns, (UINT32)Ui->TextRows);

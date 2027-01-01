@@ -24,11 +24,15 @@
   Logo.c
   Main.c
   Menu.c
+  ShengBootFlag.c
+  ShengBootFlag.h
   Slice.c
   Toml.c
   Ui.c
+  UiSheng.c
   UiOcLike.c
   Volume.c
+  picojpeg.c
 
 [Packages]
   MdePkg/MdePkg.dec

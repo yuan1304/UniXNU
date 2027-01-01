@@ -120,7 +120,11 @@ UniXNURun (
 
   Countdown = TRUE;
   for ( ; ;) {
-    Index  = UniXNUMenuRun (&Ui, &Config, Countdown);
+    if (Config.Theme == UniXNUThemeSheng) {
+      Index = UniXNUShengMenuRun (&Ui, &Config, Countdown);
+    } else {
+      Index = UniXNUMenuRun (&Ui, &Config, Countdown);
+    }
     Entry  = &Config.Entries[Index];
     BootCopy = *Entry;
     if (Entry->Confirm != NULL) {

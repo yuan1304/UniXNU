@@ -16,6 +16,8 @@ RunAction (
   IN UNIXNU_ENTRY  *Entry
   )
 {
+  EFI_STATUS  Status;
+
   switch (Entry->Action) {
     case UniXNUActionReset:
       UniXNULog ("action: reset");
@@ -28,6 +30,24 @@ RunAction (
     case UniXNUActionExit:
       UniXNULog ("action: exit");
       return EFI_SUCCESS;
+    case UniXNUActionAndroid:
+      UniXNULog ("action: android (one-shot HyperOS)");
+      Status = ShengBootFlagRequestAndroid ();
+      if (EFI_ERROR (Status)) {
+        UniXNULog ("action: android flag write failed: %r", Status);
+        return Status;
+      }
+      gRT->ResetSystem (EfiResetCold, EFI_SUCCESS, 0, NULL);
+      break;
+    case UniXNUActionFastboot:
+      UniXNULog ("action: fastboot");
+      Status = ShengFastbootRequest ();
+      if (EFI_ERROR (Status)) {
+        UniXNULog ("action: fastboot reason write failed: %r", Status);
+        return Status;
+      }
+      gRT->ResetSystem (EfiResetCold, EFI_SUCCESS, 0, NULL);
+      break;
     default:
       break;
   }

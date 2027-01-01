@@ -257,8 +257,8 @@ def build(ctx, kernel=None):
             command += ['--text-fixup', fixup]
         run(command, cwd=ctx.tree, env=dict(os.environ, UNIXNU_UEFI=str(ctx.uefi or '')), log_file=ctx.logs / 'payload-adt.log')
     theme = (getattr(args, 'boot_menu_theme', None) or os.environ.get('UNIXNU_BOOT_MENU_THEME') or spec.get('boot_menu_theme') or 'default').lower()
-    if theme not in ('default', 'oc-like'):
-        raise Error(f'boot_menu_theme must be default or oc-like, got {theme!r}')
+    if theme not in ('default', 'oc-like', 'sheng'):
+        raise Error(f'boot_menu_theme must be default, oc-like or sheng, got {theme!r}')
     ui_block = f'[ui]\ntheme = "{theme}"\n' if theme != 'default' else ''
     initrd = 'initrd = "Payloads/scratch-data.img"\n' if data else ''
     loader = '' if spec.get('loader', 'firmware') == 'firmware' else '[[driver]]\npath = "Payloads/DarwinBoot.efi"\n'
@@ -277,6 +277,12 @@ def build(ctx, kernel=None):
         config += (f'[[entry]]\nid = "install"\ntitle = {json.dumps(install.get("title", "Install and boot"))}\n'
                    f'confirm = {json.dumps(install["confirm"])}\nconfirm_titles = {json.dumps(titles)}\nconfirm_args = {json.dumps(extra)}\n'
                    f'type = "xnu"\npath = "Payloads/kernel.macho"\n{initrd}args = "{line}"\n')
+    # sheng pre-UEFI selector (PIANO-UEFI-SEL1) targets: the action requests are
+    # one-shot SPMI SDAM flags written by UniXNULib and consumed on the next reset.
+    if spec.get('android_action'):
+        config += '[[entry]]\nid = "android"\ntitle = "HyperOS"\ntype = "action"\naction = "android"\n'
+    if spec.get('fastboot_action'):
+        config += '[[entry]]\nid = "fastboot"\ntitle = "Fastboot"\ntype = "action"\naction = "fastboot"\n'
     # A loaded configuration replaces the built-in menu (UniXNULib Config.c) and with it that menu's Restart and Power off.
     config += ('[[entry]]\nid = "reset"\ntitle = "Restart"\ntype = "action"\naction = "reset"\n'
                '[[entry]]\nid = "shutdown"\ntitle = "Power off"\ntype = "action"\naction = "shutdown"\n')

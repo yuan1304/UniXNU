@@ -1150,6 +1150,10 @@ AddEntry (
       Entry->Action = UniXNUActionExit;
     } else if (AsciiStrCmp (Action, "tools") == 0) {
       Entry->Action = UniXNUActionTools;
+    } else if (AsciiStrCmp (Action, "android") == 0) {
+      Entry->Action = UniXNUActionAndroid;
+    } else if (AsciiStrCmp (Action, "fastboot") == 0) {
+      Entry->Action = UniXNUActionFastboot;
     } else {
       ConfigError (Config, "%a: unknown action '%a'", Origin, Action);
     }
@@ -1424,9 +1428,11 @@ ApplyRoot (
     Config->Theme = UniXNUThemeDefault;
   } else if (AsciiStriCmp (Theme, "oc-like") == 0) {
     Config->Theme = UniXNUThemeOcLike;
+  } else if (AsciiStriCmp (Theme, "sheng") == 0) {
+    Config->Theme = UniXNUThemeSheng;
   } else {
     Config->Theme = UniXNUThemeDefault;
-    ConfigError (Config, "[ui] theme '%a' is not default or oc-like", Theme);
+    ConfigError (Config, "[ui] theme '%a' is not default, oc-like or sheng", Theme);
   }
 
   List = TomlGet (Root, "driver");

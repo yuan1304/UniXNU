@@ -203,7 +203,9 @@ typedef enum {
   UniXNUActionReset,
   UniXNUActionShutdown,
   UniXNUActionExit,
-  UniXNUActionTools
+  UniXNUActionTools,
+  UniXNUActionAndroid,
+  UniXNUActionFastboot
 } UNIXNU_ACTION;
 
 typedef struct {
@@ -253,7 +255,8 @@ typedef enum {
 //
 typedef enum {
   UniXNUThemeDefault,
-  UniXNUThemeOcLike
+  UniXNUThemeOcLike,
+  UniXNUThemeSheng
 } UNIXNU_THEME;
 
 #define UNIXNU_PORTRAIT_BELOW_DEFAULT  800   ///< width/height in thousandths.
@@ -641,6 +644,17 @@ UniXNUMenuRun (
   );
 
 /**
+  sheng graphical dual-boot menu (UiSheng.c): cards, bottom bar and settings.
+  Returns the chosen entry index.
+**/
+UINTN
+UniXNUShengMenuRun (
+  IN UNIXNU_UI      *Ui,
+  IN UNIXNU_CONFIG  *Config,
+  IN BOOLEAN    Countdown
+  );
+
+/**
   Show the Tools menu, run the selected plugin, and return when the user
   chooses Back. Tools are discovered through the menu plugin protocol, so no
   tool is hardcoded here.
@@ -664,6 +678,16 @@ UniXNUMenuConfirm (
   IN  UNIXNU_UI      *Ui,
   IN  UNIXNU_ENTRY   *Entry,
   OUT UINTN      *Choice
+  );
+
+EFI_STATUS
+ShengBootFlagRequestAndroid (
+  VOID
+  );
+
+EFI_STATUS
+ShengFastbootRequest (
+  VOID
   );
 
 #endif
