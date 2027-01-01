@@ -131,11 +131,6 @@ typedef struct {
 
 static EFI_GUID gSuiVarGuid = { 0x7b3f1c2d, 0x9a64, 0x4d21, { 0x8e, 0x5b, 0x6a, 0x11, 0xc4, 0x52, 0x9f, 0x31 } };
 
-static CONST SUI_RGBA kWhite   = { 255, 255, 255, 255 };
-static CONST SUI_RGBA kText    = { 244, 247, 255, 255 };
-static CONST SUI_RGBA kSoft    = { 214, 222, 240, 200 };
-static CONST SUI_RGBA kDim     = { 190, 200, 222, 170 };
-
 /* ------------------------------------------------------------------------- */
 /* basic math                                                                */
 /* ------------------------------------------------------------------------- */
